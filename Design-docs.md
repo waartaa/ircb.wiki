@@ -12,4 +12,11 @@
       - ircb_node_1 then sends REPL_BOUNCE code to the client with details of ircb_node_3 for the client to connect to it directly.
    - client connects to the specified and ircb node to connect to the requested IRC network
 
+## Advantages
+- Self discovery across ircb node
+- With the minimal overhead of setting up initial connection to proper ircb node, there is no extra hop (as would have been if ircb nodes randomly chosen by load balancer were to forward messages to the ircb node connected to the network) within the ircb cluster between the client and IRC network.
+
+## Disadvantages
+- Chances are there that non standard ports are exposed to the world, which might be blocked by network providers. This can be solved using virtual hosts exposed over 80/443 ports instead of random ports.
+
 ![](https://rtnpro.fedorapeople.org/waartaa/ircb/ircb.jpg)
